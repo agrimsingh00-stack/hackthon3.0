@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Food Share — Add Listing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-green-600 to-teal-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">🌍 Zero Waste Squad </h1>
+      <nav class="space-x-4 text-sm">
+        <a href="index.html" class="hover:underline">Dashboard</a>
+        <a href="listings.html" class="hover:underline">Listings</a>
+        <a href="add.html" class="underline font-semibold">Add</a>
+        <a href="analytics.html" class="hover:underline">Analytics</a>
+        <a href="map.html" class="hover:underline">Map</a>
+        <a href="leaderboard.html" class="hover:underline">Leaderboard</a>
+        <a href="events.html" class="hover:underline">Events</a>
+        <a href="feedback.html" class="hover:underline">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-orange-500 to-pink-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-10 text-center">
+      <h2 class="text-3xl font-bold">Add New Surplus Food</h2>
+      <p class="text-base mt-2 opacity-95">Tag freshness, quantity, and availability window.</p>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <main class="max-w-3xl mx-auto px-6 py-10">
+    <div class="bg-white rounded-2xl shadow-lg p-6 border">
+      <form id="listingForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Food Title</label>
+          <input required id="title" type="text" placeholder="e.g., Veg Biryani" class="w-full border rounded-md px-3 py-2">
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Quantity</label>
+            <input required id="qty" type="text" placeholder="e.g., 30 plates" class="w-full border rounded-md px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Location</label>
+            <input required id="loc" type="text" placeholder="e.g., Canteen Block A" class="w-full border rounded-md px-3 py-2">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Food Type</label>
+            <select id="type" class="w-full border rounded-md px-3 py-2">
+              <option>Veg</option>
+              <option>Non-Veg</option>
+              <option>Mixed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Safe For (hours)</label>
+            <select id="fresh" class="w-full border rounded-md px-3 py-2">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>6</option><option>12</option><option>24</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Tags</label>
+          <div class="flex flex-wrap gap-2">
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" value="Gluten-Free"> Gluten-Free</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" value="Vegan"> Vegan</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" value="Spicy"> Spicy</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" value="Dessert"> Dessert</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" value="Packaged"> Packaged</label>
+          </div>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm">
+          <p class="font-medium text-yellow-900 mb-1">Food Safety Guidelines</p>
+          <ul class="list-disc ml-5 text-yellow-800 space-y-1">
+            <li>Label with prep time and ingredients</li>
+            <li>Use clean, food-grade containers</li>
+            <li>Follow FIFO (First In, First Out)</li>
+            <li>Keep hot foods hot (≥60°C), cold foods cold (≤4°C)</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">Submit Listing</button>
+      </form>
+
+      <div id="preview" class="hidden mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-green-700 text-white text-center p-4">
+    🌱 Smart Food Share © 2025 | Together for a Zero-Waste Campus
+  </footer>
+
+  <script>
+    const form = document.getElementById('listingForm');
+    const preview = document.getElementById('preview');
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const tags = [...document.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);
+      const data = {
+        title: document.getElementById('title').value.trim(),
+        quantity: document.getElementById('qty').value.trim(),
+        location: document.getElementById('loc').value.trim(),
+        type: document.getElementById('type').value,
+        safeHours: document.getElementById('fresh').value,
+        tags
+      };
+      // Simulate submit -> show preview (replace with fetch POST to backend)
+      preview.classList.remove('hidden');
+      preview.innerHTML = `
+        <p class="font-semibold mb-2">✅ Listing Submitted (Preview)</p>
+        <pre class="whitespace-pre-wrap">${JSON.stringify(data, null, 2)}</pre>
+      `;
+      form.reset();
+      document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);
+      alert("Food listing submitted successfully!");
+    });
+  </script>
+</body>
+</html>

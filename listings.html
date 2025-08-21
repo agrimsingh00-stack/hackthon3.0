@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Food Share — Listings</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-green-600 to-teal-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">🌍  Zero Waste Squad </h1>
+      <nav class="space-x-4 text-sm">
+        <a href="index.html" class="hover:underline">Dashboard</a>
+        <a href="listings.html" class="underline font-semibold">Listings</a>
+        <a href="add.html" class="hover:underline">Add</a>
+        <a href="analytics.html" class="hover:underline">Analytics</a>
+        <a href="map.html" class="hover:underline">Map</a>
+        <a href="leaderboard.html" class="hover:underline">Leaderboard</a>
+        <a href="events.html" class="hover:underline">Events</a>
+        <a href="feedback.html" class="hover:underline">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-orange-500 to-pink-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-10 text-center">
+      <h2 class="text-3xl font-bold">🍛 Available Surplus Food</h2>
+      <p class="text-base mt-2 opacity-95">Fresh listings from canteens, hostels & events</p>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="max-w-7xl mx-auto px-6 py-8">
+    <div class="bg-white rounded-2xl shadow-lg border p-4">
+      <div class="flex flex-wrap gap-3 justify-center">
+        <input id="search" type="text" placeholder="🔍 Search (e.g., Biryani, Paneer)" class="border rounded-md px-3 py-2 w-64">
+        <select id="veg" class="border rounded-md px-3 py-2">
+          <option value="">All</option>
+          <option value="Veg">Veg</option>
+          <option value="Non-Veg">Non-Veg</option>
+        </select>
+        <select id="fresh" class="border rounded-md px-3 py-2">
+          <option value="">Freshness</option>
+          <option value="Fresh">Fresh</option>
+          <option value="1-2 hrs">1-2 hrs old</option>
+          <option value="3-4 hrs">3-4 hrs old</option>
+        </select>
+        <select id="loc" class="border rounded-md px-3 py-2">
+          <option value="">All Locations</option>
+          <option>Hostel A</option>
+          <option>Hostel B</option>
+          <option>Canteen Block A</option>
+          <option>Canteen Block B</option>
+          <option>Event Hall</option>
+        </select>
+        <button id="clear" class="bg-gray-200 hover:bg-gray-300 rounded-md px-3 py-2">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid -->
+  <main class="max-w-7xl mx-auto px-6 pb-12">
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Cards injected by JS -->
+      <div class="bg-white p-6 rounded-2xl shadow border col-span-full text-center">Loading…</div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-green-700 text-white text-center p-4">
+    🌱 Smart Food Share © 2025 | Together for a Zero-Waste Campus
+  </footer>
+
+  <script>
+    const endpoint = "http://localhost:5000/api/listings"; // optional backend
+    const fallback = [
+      { food:"Veg Biryani", quantity:"40 plates", freshness:"Fresh", foodType:"Veg", location:"Canteen Block A", expiry:"Today 8:00 PM" },
+      { food:"Paneer Butter Masala", quantity:"25 plates", freshness:"1-2 hrs", foodType:"Veg", location:"Hostel B", expiry:"Today 7:30 PM" },
+      { food:"Chicken Curry", quantity:"30 plates", freshness:"Fresh", foodType:"Non-Veg", location:"Hostel A", expiry:"Today 9:00 PM" },
+      { food:"Dal Tadka + Rice", quantity:"50 plates", freshness:"3-4 hrs", foodType:"Veg", location:"Canteen Block B", expiry:"Today 6:30 PM" },
+      { food:"Samosa", quantity:"60 pcs", freshness:"1-2 hrs", foodType:"Veg", location:"Event Hall", expiry:"Today 5:30 PM" },
+      { food:"Roti (Phulka)", quantity:"120 pcs", freshness:"Fresh", foodType:"Veg", location:"Canteen Block A", expiry:"Today 8:15 PM" },
+      { food:"Gulab Jamun", quantity:"80 pcs", freshness:"Fresh", foodType:"Veg", location:"Event Hall", expiry:"Today 10:00 PM" },
+      { food:"Fish Curry", quantity:"20 plates", freshness:"1-2 hrs", foodType:"Non-Veg", location:"Hostel A", expiry:"Today 7:45 PM" },
+    ];
+
+    async function loadData(){
+      try {
+        const res = await fetch(endpoint, { mode:'cors' });
+        const data = await res.json();
+        render(data);
+      } catch(e){
+        render(fallback);
+      }
+    }
+
+    function render(items){
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      const q = document.getElementById('search').value.toLowerCase().trim();
+      const veg = document.getElementById('veg').value;
+      const fresh = document.getElementById('fresh').value;
+      const loc = document.getElementById('loc').value;
+
+      const filtered = items.filter(x=>{
+        if(q && !`${x.food}`.toLowerCase().includes(q)) return false;
+        if(veg && x.foodType !== veg) return false;
+        if(fresh && !`${x.freshness}`.includes(fresh)) return false;
+        if(loc && x.location !== loc) return false;
+        return true;
+      });
+
+      if(!filtered.length){
+        grid.innerHTML = `<div class="bg-white p-6 rounded-2xl shadow border col-span-full text-center text-gray-500">No matching items.</div>`;
+        return;
+      }
+
+      filtered.forEach(x=>{
+        const el = document.createElement('div');
+        el.className = "bg-white rounded-2xl shadow border overflow-hidden hover:shadow-xl transition";
+        el.innerHTML = `
+          <img src="https://source.unsplash.com/600x360/?${encodeURIComponent(x.food)},indianfood" alt="${x.food}" class="w-full h-40 object-cover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold">${x.food}</h3>
+            <p class="text-sm text-gray-600 mt-1">🍽 Quantity: ${x.quantity}</p>
+            <p class="text-sm text-gray-600">🥦 Type: ${x.foodType}</p>
+            <p class="text-sm text-gray-600">⏱ Freshness: ${x.freshness}</p>
+            <p class="text-sm text-gray-600">📍 ${x.location}</p>
+            <p class="text-xs text-gray-500 mt-1">⌛ Expiry: ${x.expiry}</p>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button class="bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg text-sm">📦 Claim</button>
+              <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg text-sm" onclick="share('${x.food}','${x.location}','${x.quantity}')">Share</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function share(food, location, qty){
+      const text = `Food Available: ${food}\n${qty} at ${location}`;
+      if(navigator.share) navigator.share({title: "Smart Food Share", text});
+      else {
+        navigator.clipboard.writeText(text);
+        alert("Copied listing to clipboard.");
+      }
+    }
+
+    document.getElementById('search').addEventListener('input', loadData);
+    document.getElementById('veg').addEventListener('change', loadData);
+    document.getElementById('fresh').addEventListener('change', loadData);
+    document.getElementById('loc').addEventListener('change', loadData);
+    document.getElementById('clear').addEventListener('click', ()=>{
+      document.getElementById('search').value='';
+      document.getElementById('veg').value='';
+      document.getElementById('fresh').value='';
+      document.getElementById('loc').value='';
+      loadData();
+    });
+
+    loadData();
+    setInterval(loadData, 30000);
+  </script>
+</body>
+</html>

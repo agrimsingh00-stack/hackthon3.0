@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Food Share — Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-green-600 to-teal-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">🌍  Zero Waste Squad </h1>
+      <nav class="space-x-4 text-sm">
+        <a href="index.html" class="hover:underline">Dashboard</a>
+        <a href="listings.html" class="hover:underline">Listings</a>
+        <a href="add.html" class="hover:underline">Add</a>
+        <a href="analytics.html" class="underline font-semibold">Analytics</a>
+        <a href="map.html" class="hover:underline">Map</a>
+        <a href="leaderboard.html" class="hover:underline">Leaderboard</a>
+        <a href="events.html" class="hover:underline">Events</a>
+        <a href="feedback.html" class="hover:underline">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-orange-500 to-pink-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-10 text-center">
+      <h2 class="text-3xl font-bold">📊 Impact & Trends</h2>
+      <p class="text-base mt-2 opacity-95">Transparency that motivates action</p>
+    </div>
+  </section>
+
+  <!-- Cards -->
+  <section class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white rounded-2xl shadow-lg p-6 border text-center">
+      <p class="text-sm text-gray-500">Food Saved</p>
+      <p class="text-2xl font-bold text-green-600">1,250 kg</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-lg p-6 border text-center">
+      <p class="text-sm text-gray-500">People Served</p>
+      <p class="text-2xl font-bold text-blue-600">3,400+</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-lg p-6 border text-center">
+      <p class="text-sm text-gray-500">CO₂ Avoided</p>
+      <p class="text-2xl font-bold text-purple-600">780 kg</p>
+    </div>
+  </section>
+
+  <!-- Charts -->
+  <main class="max-w-7xl mx-auto px-6 pb-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white rounded-2xl shadow-lg p-6 border">
+      <h3 class="text-xl font-semibold mb-3">Food Saved per Month</h3>
+      <canvas id="foodChart" height="200"></canvas>
+    </div>
+    <div class="bg-white rounded-2xl shadow-lg p-6 border">
+      <h3 class="text-xl font-semibold mb-3">Top Surplus Food Types</h3>
+      <canvas id="typeChart" height="200"></canvas>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-green-700 text-white text-center p-4">
+    🌱 Smart Food Share © 2025 | Together for a Zero-Waste Campus
+  </footer>
+
+  <script>
+    new Chart(document.getElementById("foodChart"), {
+      type: "line",
+      data: {
+        labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug"],
+        datasets: [{
+          label: "kg saved",
+          data: [120, 200, 180, 250, 300, 200, 320, 290],
+          borderColor: "#16a34a",
+          backgroundColor: "rgba(22,163,74,0.15)",
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { plugins:{ legend:{ display:false }}, scales:{ y:{ beginAtZero:true } } }
+    });
+
+    new Chart(document.getElementById("typeChart"), {
+      type: "pie",
+      data: {
+        labels: ["Rice","Roti","Dal","Paneer","Biryani","Snacks"],
+        datasets: [{
+          data: [500, 400, 250, 300, 150, 200],
+          backgroundColor: ["#16a34a","#f59e0b","#f97316","#ef4444","#3b82f6","#8b5cf6"]
+        }]
+      }
+    });
+  </script>
+</body>
+</html>

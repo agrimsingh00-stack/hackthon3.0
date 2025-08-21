@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Food Share — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-green-600 to-teal-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">🌍 Zero waste Squad </h1>
+      <nav class="space-x-4 text-sm">
+        <a href="index.html" class="underline font-semibold">Dashboard</a>
+        <a href="listings.html" class="hover:underline">Listings</a>
+        <a href="add.html" class="hover:underline">Add</a>
+        <a href="analytics.html" class="hover:underline">Analytics</a>
+        <a href="map.html" class="hover:underline">Map</a>
+        <a href="leaderboard.html" class="hover:underline">Leaderboard</a>
+        <a href="events.html" class="hover:underline">Events</a>
+        <a href="feedback.html" class="hover:underline">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-orange-500 to-pink-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-10 text-center">
+      <h2 class="text-3xl font-bold">Zero-Waste Campus Dashboard</h2>
+      <p class="text-base mt-2 opacity-95">Track impact, browse surplus food, and coordinate pickups.</p>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <main class="max-w-7xl mx-auto px-6 py-10">
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl shadow-lg p-6 border">
+        <p class="text-sm text-gray-500">Food Saved</p>
+        <p class="text-2xl font-bold text-green-600 mt-1">2,450 kg</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg p-6 border">
+        <p class="text-sm text-gray-500">People Served</p>
+        <p class="text-2xl font-bold text-blue-600 mt-1">1,230</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg p-6 border">
+        <p class="text-sm text-gray-500">CO₂ Avoided</p>
+        <p class="text-2xl font-bold text-purple-600 mt-1">1.2 t</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg p-6 border">
+        <p class="text-sm text-gray-500">Water Saved</p>
+        <p class="text-2xl font-bold text-cyan-600 mt-1">850 L</p>
+      </div>
+    </section>
+
+    <!-- Quick Actions + Notifications -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-10">
+      <div class="lg:col-span-2 bg-white rounded-2xl shadow-lg p-6 border">
+        <h3 class="text-xl font-semibold mb-4">Recent Notifications</h3>
+        <div id="notifications" class="space-y-3 text-sm">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+      <aside class="bg-white rounded-2xl shadow-lg p-6 border">
+        <h3 class="text-xl font-semibold mb-4">Quick Actions</h3>
+        <div class="grid gap-3">
+          <a href="add.html" class="w-full text-center bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">Add Surplus Food</a>
+          <a href="listings.html" class="w-full text-center bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg">Browse Listings</a>
+          <a href="map.html" class="w-full text-center bg-teal-600 hover:bg-teal-700 text-white py-2 rounded-lg">Pickup Map</a>
+          <a href="analytics.html" class="w-full text-center bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg">View Analytics</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-green-700 text-white text-center p-4">
+    🌱 Smart Food Share © 2025 | Together for a Zero-Waste Campus
+  </footer>
+
+  <script>
+    const sample = [
+      "🍕 Event food available: Tech Seminar leftovers at Science Block",
+      "🥗 Fresh veg thali at Canteen Block A (25 servings)",
+      "⚠️ 40 samosas expiring in 1 hour at Hostel B Cafeteria",
+      "🍛 Biryani from Cultural Night (50 servings) — claim soon!"
+    ];
+    const box = document.getElementById('notifications');
+    if (sample.length) {
+      box.innerHTML = sample.map(m => `
+        <div class="p-3 rounded-lg bg-blue-50 border border-blue-200">${m}</div>
+      `).join('');
+    } else {
+      box.innerHTML = `<p class="text-gray-500">No notifications.</p>`;
+    }
+  </script>
+</body>
+</html>

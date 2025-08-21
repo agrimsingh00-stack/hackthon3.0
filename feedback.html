@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Food Share — Feedback</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-green-600 to-teal-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">🌍  Zero Waste Squad </h1>
+      <nav class="space-x-4 text-sm">
+        <a href="index.html" class="hover:underline">Dashboard</a>
+        <a href="listings.html" class="hover:underline">Listings</a>
+        <a href="add.html" class="hover:underline">Add</a>
+        <a href="analytics.html" class="hover:underline">Analytics</a>
+        <a href="map.html" class="hover:underline">Map</a>
+        <a href="leaderboard.html" class="hover:underline">Leaderboard</a>
+        <a href="events.html" class="hover:underline">Events</a>
+        <a href="feedback.html" class="underline font-semibold">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-orange-500 to-pink-500 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-10 text-center">
+      <h2 class="text-3xl font-bold">📝 Share Your Feedback</h2>
+      <p class="text-base mt-2 opacity-95">Help us improve Smart Food Share</p>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <main class="max-w-xl mx-auto px-6 py-10">
+    <div class="bg-white rounded-2xl shadow-lg p-6 border">
+      <form id="fbForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Your Name</label>
+          <input type="text" id="name" class="w-full border rounded-md px-3 py-2" placeholder="Enter your name">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Email</label>
+          <input type="email" id="email" class="w-full border rounded-md px-3 py-2" placeholder="name@example.com">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Rating</label>
+          <div id="stars" class="flex gap-2 text-2xl cursor-pointer select-none">★★★★★</div>
+          <input type="hidden" id="rating" value="5">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Feedback</label>
+          <textarea id="msg" rows="4" class="w-full border rounded-md px-3 py-2" placeholder="Tell us what you liked or what we can improve"></textarea>
+        </div>
+        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg" type="submit">Submit Feedback</button>
+      </form>
+      <div id="thanks" class="hidden mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-green-700 text-white text-center p-4">
+    🌱 Smart Food Share © 2025 | Together for a Zero-Waste Campus
+  </footer>
+
+  <script>
+    // Star rating
+    const stars = document.getElementById('stars');
+    const ratingInput = document.getElementById('rating');
+    stars.addEventListener('mousemove', (e)=>{
+      const rect = stars.getBoundingClientRect();
+      const pos = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      const r = Math.max(1, Math.min(5, Math.ceil(pos * 5)));
+      ratingInput.value = r;
+      stars.textContent = "★★★★★".slice(0, r) + "☆☆☆☆☆".slice(0, 5 - r);
+    });
+    stars.addEventListener('mouseleave', ()=>{
+      const r = Number(ratingInput.value || 5);
+      stars.textContent = "★★★★★".slice(0, r) + "☆☆☆☆☆".slice(0, 5 - r);
+    });
+
+    // Submit
+    const form = document.getElementById('fbForm');
+    const thanks = document.getElementById('thanks');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        rating: Number(document.getElementById('rating').value || 5),
+        message: document.getElementById('msg').value.trim()
+      };
+      // Replace this with POST to backend
+      thanks.classList.remove('hidden');
+      thanks.innerHTML = `<p class="font-semibold mb-1">✅ Thanks for your feedback!</p><pre class="whitespace-pre-wrap">${JSON.stringify(data, null, 2)}</pre>`;
+      form.reset();
+      ratingInput.value = 5;
+      stars.textContent = "★★★★★";
+    });
+
+    // default stars
+    stars.textContent = "★★★★★";
+  </script>
+</body>
+</html>
